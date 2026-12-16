@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png?v=2"><link rel="icon" href="icon.png?v=2"><title>TOPFORM 2.1 – Ernährung & Fitness</title><style>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png?v=2"><link rel="icon" href="icon.png?v=2"><title>TOPFORM 2.2 – Smart Calorie Coach</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f5f5;font:15px system-ui,-apple-system,sans-serif;--a:#ff7835;--muted:#a5a5a5}button,input,select{font:inherit}button{cursor:pointer;color:inherit;background:#262626;border:1px solid #383838;border-radius:12px;padding:12px}button.active,.primary{background:var(--a);color:#111;border-color:var(--a);font-weight:750}button:focus-visible,input:focus-visible{outline:2px solid var(--a)}main{max-width:950px;margin:auto;padding:24px 18px 110px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand{font-size:29px;font-weight:950;font-style:italic;letter-spacing:-1.8px}.accent{color:var(--a)}small,.muted{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}h1{font-size:32px;letter-spacing:-1.2px;margin:8px 0 18px}h2{font-size:18px;margin:0 0 14px}p{line-height:1.55}.card{background:#1b1b1b;border:1px solid #2b2b2b;border-radius:19px;padding:20px;margin-bottom:14px;min-width:0}.hero{background:linear-gradient(125deg,#292019,#1b1b1b 80%)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid .card{margin:0}.num{font-size:clamp(23px,5vw,36px);font-weight:800;letter-spacing:-1px;margin:8px 0;overflow-wrap:anywhere}.bar{height:8px;background:#38312c;border-radius:20px;overflow:hidden;margin:14px 0}.bar span{display:block;height:100%;background:var(--a);border-radius:20px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.task{padding:14px 0;border-bottom:1px solid #333;display:flex;align-items:center;gap:12px}.task:last-child{border:0}.task button{margin-left:auto;padding:8px 12px}.dot{width:20px;height:20px;border:2px solid #666;border-radius:50%;display:grid;place-items:center;flex:none}.done{background:var(--a);border-color:var(--a);color:#111}.nav{position:fixed;bottom:0;left:0;right:0;background:#171717f5;border-top:1px solid #333;display:flex;justify-content:center;gap:4px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5;backdrop-filter:blur(15px)}.nav button{flex:1;max-width:180px;border:0;background:none;color:#aaa;padding:9px 3px;font-size:12px}.nav button.active{color:var(--a);background:#29211c}.nav b{display:block;font-size:21px;margin-bottom:4px}label{display:block;color:#ccc;margin:14px 0 6px}input,select{width:100%;background:#111;color:#fff;border:1px solid #444;border-radius:10px;padding:13px;font-size:16px;min-width:0;color-scheme:dark}input[type=date]{width:auto;max-width:100%}.wide{width:100%;margin-top:12px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chips button{padding:9px 12px;font-size:13px}.chart{width:100%;height:auto;display:block}.notice{padding:12px;border:1px solid #55402e;border-radius:12px;color:#ffc29f;margin:12px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid #333;font-size:13px}th{color:#aaa}.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.heat div{aspect-ratio:1;border-radius:5px;background:#333;display:grid;place-items:center;font-size:11px}.heat .full{background:var(--a);color:#111}.heat .partial{background:#784323}.danger{color:#ff8585} @media(min-width:700px){.metrics{grid-template-columns:repeat(4,1fr)}.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.charts .card{margin:0}}@media(max-width:360px){main{padding:16px 10px 100px}.card{padding:14px}.num{font-size:23px}}
 header{margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #292929;gap:12px}.brandline{display:flex;align-items:center;gap:9px}.brandline .brand{font-size:27px;line-height:1}.brandline svg{flex:none}#refreshTop{padding:9px;background:transparent;border:0;color:#aaa;line-height:0}#refreshTop[hidden]{display:none}#sync:empty{display:none}#sync:not(:empty){margin-bottom:12px;color:#ffc29f;font-size:13px}.nav b{display:flex;justify-content:center;align-items:center;height:25px}.nav svg{display:block}main{padding-top: max(18px,env(safe-area-inset-top))}
 .heat-scroll{overflow-x:auto;padding:8px 0}.heat-scroll svg{display:block;width:100%;min-width:510px}.heat-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:#aaa}.metrics .num{font-size:clamp(21px,5vw,32px)}button:disabled{opacity:.35;cursor:default}
@@ -42,6 +42,23 @@ html.pwa main{padding-top:max(calc(env(safe-area-inset-top) + 16px),85px)!import
 .food-template-total{padding:12px;margin:12px 0;background:#332821;border-radius:12px}
 .food-picker-error{margin:12px 0;color:#ffb1b1;font-size:13px}
 @media(min-width:700px){.food-picker-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* TOPFORM 2.2 – zurückhaltender Kalorien-Coach */
+.coach{border-color:#443428;background:linear-gradient(145deg,#241d19,#1b1b1b 80%)}
+.coach-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.coach-pill{display:inline-flex;align-items:center;border:1px solid #69503c;color:#ffbe97;background:#3a281e;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:650}
+.coach-pill.muted-pill{border-color:#424242;color:#b8b8b8;background:#292929}
+.coach-result{margin:12px 0 8px;font-size:17px;font-weight:750;line-height:1.45}
+.coach-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.coach-stat{background:#242424;border:1px solid #303030;padding:12px;border-radius:12px;min-width:0}
+.coach-stat small{display:block;font-size:11px}.coach-stat strong{font-size:21px;display:block;margin-top:5px;line-height:1.2}
+.coach-progress{height:7px;background:#3e342e;border-radius:12px;overflow:hidden;margin:12px 0}
+.coach-progress span{display:block;height:100%;background:var(--a);border-radius:12px}
+.coach-action{width:100%;margin-top:12px;padding:13px;font-weight:700}
+.coach details{margin-top:14px;border-top:1px solid #39322e;padding-top:12px}
+.coach summary{cursor:pointer;color:#bbb;font-size:13px;list-style-position:inside}
+.coach .coach-foot{font-size:12px;line-height:1.55;color:#aaa;margin:10px 0 0}
+@media (max-width:390px){.coach-stat strong{font-size:19px}}
 </style></head><body><main><header><div class="brandline"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M40 14 A19 19 0 1 0 42 23" fill="none" stroke="#ff6900" stroke-width="4"/><path d="M13 15 H44 L38 21 H29 L22 42 H15 L22 21 H9 Z" fill="#ff6900"/></svg><span class="brand">TOPFORM<span style="color:#ff6900">.</span></span></div><button id="refreshTop" hidden aria-label="Aktualisieren" title="Aktualisieren" onclick="refreshCloud()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5.3"/></svg></button></header><div id="warning" role="status"></div><div id="sync" role="status"></div><section id="app"></section></main><nav class="nav" id="nav"></nav><script>if(window.navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script>
 "use strict";
 const KEY="topform-os-v1", defaults={start:80,target:75,cal:2000,steps:8000,sport:3,accent:"orange"}, types=["Oberkörper","Unterkörper","Push","Pull","Beine","Ganzkörper","Krafttraining","Laufen","Padel","Radfahren","Spazieren","Sonstiges"];
@@ -179,7 +196,7 @@ storeEntry=async function(e){e.preventDefault();let k=selected,r={};
 loadCloud=async function(){
  let rows=check(await db.from('daily_entries').select('*').eq('user_id',uid).order('date').range(0,999));let offset=1000;
  while(rows.length===offset){let more=check(await db.from('daily_entries').select('*').eq('user_id',uid).order('date').range(offset,offset+999));rows.push(...more);offset+=1000}
- let p=check(await db.from('profiles').select('*').eq('user_id',uid).maybeSingle());hasProfile=!!p;
+ let p=check(await db.from('profiles').select('*').eq('user_id',uid).maybeSingle());hasProfile=!!p;coachSchemaReady=!!p&&Object.prototype.hasOwnProperty.call(p,'calorie_goal_changed_on');coachChangedOn=p?.calorie_goal_changed_on||null;
  let fetchFoods=await db.from('food_entries').select('*').eq('user_id',uid).order('eaten_on',{ascending:false}).range(0,999);
  if(fetchFoods.error){foodReady=false;foodError=fetchFoods.error.message;foodItems=[]}
  else {foodReady=true;foodError='';foodItems=fetchFoods.data||[];let cursor=1000;
@@ -394,6 +411,90 @@ async function deletePreset(id){if(!presetsReady)return;let p=foodPresets.find(x
 /* ===== Ende Quick Tracking ===== */
 
 /* ===== Ende Ernährung ===== */
+
+
+/* ===== TOPFORM 2.2 – Smart Calorie Coach: rein regelbasierte, vorsichtige Hinweise ===== */
+let coachSchemaReady=false,coachChangedOn=null;
+const COACH_MIN_CAL=1900;
+function coachDaysSince(k){if(!validDate(k))return null;return Math.max(0,Math.round((new Date(dateKey()+'T12:00:00')-new Date(k+'T12:00:00'))/86400000))}
+function coachWindow(days){
+ const end=dateKey(),start=shift(end,1-days),firstEnd=shift(start,6),lastStart=shift(end,-6);
+ const entries=Object.entries(state.days).filter(([k])=>k>=start&&k<=end);
+ const weighted=entries.filter(([,r])=>Number.isFinite(r.weight)&&r.weight>0);
+ const first=weighted.filter(([k])=>k<=firstEnd).map(([,r])=>r.weight);
+ const last=weighted.filter(([k])=>k>=lastStart).map(([,r])=>r.weight);
+ const cals=entries.filter(([,r])=>Number.isFinite(r.cal)&&r.cal>0).map(([,r])=>r.cal);
+ const weightMin=days===28?14:10,calMin=days===28?23:17;
+ const ready=weighted.length>=weightMin&&first.length>=3&&last.length>=3&&cals.length>=calMin;
+ const firstAvg=avg(first),lastAvg=avg(last);
+ const lossWeek=firstAvg!=null&&lastAvg!=null?(firstAvg-lastAvg)*7/(days-7):null;
+ const lossPct=lossWeek!=null&&lastAvg>0?100*lossWeek/lastAvg:null;
+ return {days,ready,weightCount:weighted.length,calCount:cals.length,weightMin,calMin,firstCount:first.length,lastCount:last.length,firstAvg,lastAvg,lossWeek,lossPct,calAvg:avg(cals)};
+}
+function coachEvaluate(){
+ const w21=coachWindow(21),w28=coachWindow(28),goal=Number(state.goals.cal);
+ const result={action:'hold',title:'Noch keine Kalorien-Empfehlung',message:'Wir warten auf eine verlässliche Entwicklung über mehrere Wochen.',goal,proposed:null,window:w21,window28:w28,tag:'Daten sammeln'};
+ if(!w21.ready){
+  result.message=`Für eine erste Einschätzung benötigen wir mindestens 21 Tage mit regelmäßigen Gewichtsmessungen und weitgehend erfasster Ernährung. Es fehlen aktuell noch aussagekräftige Daten.`;
+  return result;
+ }
+ const w=w21;result.tag='Verlauf prüfen';result.message='';
+ const cooldown=coachChangedOn?coachDaysSince(coachChangedOn):null;
+ if(cooldown!==null&&cooldown<28){result.title='Kalorienziel zunächst beibehalten';result.message=`Das Kalorienziel wurde vor ${cooldown} Tagen angepasst. Wir beobachten die Entwicklung erst mindestens 28 Tage, bevor wir erneut eine Änderung vorschlagen.`;return result}
+ if(state.goals.start>state.goals.target&&w.lastAvg<=state.goals.target){result.title='Zielbereich erreicht';result.message='Für die nächste Phase solltest du dein Ziel neu festlegen. TOPFORM empfiehlt hier keine weitere Kalorienreduktion.';return result}
+ if(!Number.isFinite(goal)||goal<1000||goal>7000){result.message='Bitte kontrolliere zunächst dein aktuelles Kalorienziel in den Einstellungen.';return result}
+ const diff=w.calAvg-goal;
+ if(diff>150){result.title='Zuerst die aktuelle Umsetzung prüfen';result.message=`An dokumentierten Tagen liegen deine Kalorien im Schnitt ${fmt(diff)} kcal über dem eingestellten Ziel. Bevor du das Ziel reduzierst, prüfe die Erfassung und die Alltagstauglichkeit.`;return result}
+ if(diff< -200){result.title='Ernährungseinträge prüfen';result.message=`Der Durchschnitt liegt ${fmt(Math.abs(diff))} kcal unter dem Ziel. Prüfe bitte, ob alle Mahlzeiten erfasst sind und ob du ausreichend Energie für Training und Regeneration bekommst.`;return result}
+ if(w.lossPct>0.9){result.action='increase';result.tag='Langsamer ist okay';result.title='Vorsichtig erhöhen erwägen';result.proposed=Math.round(goal+150);result.message='Dein Gewicht sinkt über diesen Zeitraum recht schnell. Mehr Energie kann Training und Regeneration unterstützen. Prüfe auch Hunger, Schlaf und Leistung.';return result}
+ if(w.lossPct>=0.25&&w.lossPct<=0.75){result.tag='Im Zielbereich';result.title='Kalorien beibehalten';result.message='Die Gewichtsabnahme liegt im moderaten Orientierungsbereich. Für deine Body Recomposition ist aktuell keine Anpassung nötig.';return result}
+ if(w.lossPct>0.75){result.title='Kalorien vorerst beibehalten';result.message='Die Abnahme ist etwas schneller als der vorsichtige Zielbereich. Beobachte Erholung und Trainingsleistung; bei Beschwerden eher mehr essen und fachlichen Rat einholen.';return result}
+ // Nur bei längerfristigem Stillstand und ausreichender Erfassung eine Verringerung erwägen.
+ if(!w28.ready){result.title='Trend länger beobachten';result.message='Bei langsamem Fortschritt entscheiden wir nicht nach drei Wochen. Für eine mögliche Senkung benötigen wir mindestens 28 Tage mit ausreichend dokumentierten Werten.';return result}
+ if(w28.lossPct>=0.25){result.title='Kalorien beibehalten';result.message='Über vier Wochen zeigt sich noch ein moderater Fortschritt. Wir vermeiden eine voreilige Kürzung aufgrund der letzten Tage.';result.window=w28;return result}
+ const longDeviation=w28.calAvg-goal;
+ if(longDeviation>150||longDeviation< -200){result.title='Zuerst Erfassung und Alltag prüfen';result.message='Die dokumentierte Energieaufnahme weicht über vier Wochen deutlich vom aktuellen Ziel ab. Eine weitere Kürzung wäre nicht die erste Maßnahme.';result.window=w28;return result}
+ if(goal-100<COACH_MIN_CAL){result.title='Keine weitere Reduktion empfohlen';result.message='Das aktuelle Kalorienziel ist bereits relativ niedrig. Bevor du weiter reduzierst, sollten Training, Regeneration und gegebenenfalls fachlicher Rat berücksichtigt werden.';result.window=w28;return result}
+ result.action='decrease';result.tag='Nach 4 Wochen prüfen';result.title='Kleine Reduktion erwägen';result.proposed=Math.round(goal-100);result.message='Über vier Wochen ist der Gewichtstrend flach geblieben. Wenn die Mahlzeiten weitgehend vollständig erfasst waren und du dich gut erholst, könnte eine kleine Senkung sinnvoll sein.';result.window=w28;return result;
+}
+function calorieCoachCard(){
+ const c=coachEvaluate(),w=c.window,percent=w.lossPct,hasRate=w.ready&&Number.isFinite(percent);
+ const isChanging=c.action==='increase'||c.action==='decrease';
+ const statusClass=isChanging?'':'muted-pill';
+ const progress=100*Math.min(1,Math.min(w.weightCount/w.weightMin,w.calCount/w.calMin,w.firstCount/3,w.lastCount/3));
+ return `<section class="card coach" aria-labelledby="calorieCoachTitle">
+  <div class="coach-top"><h2 id="calorieCoachTitle" style="margin:0">Kalorien-Coach</h2><span class="coach-pill ${statusClass}">${esc(c.tag)}</span></div>
+  <p class="coach-result">${esc(c.title)}</p>
+  <p class="muted" style="margin:4px 0 12px">${esc(c.message)}</p>
+  <div class="coach-stats"><div class="coach-stat"><small>Aktuelles Tagesziel</small><strong>${fmt(c.goal)} kcal</strong></div><div class="coach-stat"><small>${isChanging?'Möglicher neuer Wert':'Empfehlung'}</small><strong>${isChanging?fmt(c.proposed)+' kcal':'Beibehalten'}</strong></div></div>
+  ${hasRate?`<p class="coach-foot"><b>Gewichtstrend:</b> ${fmt(w.lossWeek,2)} kg/Woche (${fmt(w.lossPct,2)} % des Körpergewichts). <b>Ø Kalorien:</b> ${fmt(w.calAvg)} kcal an erfassten Tagen.</p>`:
+  `<div class="coach-progress"><span style="width:${fmt(Math.max(0,progress),2).replace(',','.')}%"></span></div><p class="coach-foot">Messungen: ${w.weightCount}/${w.weightMin} · Kalorientage: ${w.calCount}/${w.calMin} · mindestens 3 Gewichte in der ersten und letzten Woche.</p>`}
+  ${isChanging?`<button class="primary coach-action" type="button" onclick="coachAccept()" ${coachSchemaReady?'':'disabled'}>${c.action==='increase'?'Kalorienziel erhöhen':'Kalorienziel senken'} · ${fmt(c.proposed)} kcal</button>`:''}
+  ${isChanging&&!coachSchemaReady?'<p class="coach-foot">Zur Übernahme bitte zuerst das kleine TOPFORM-2.2-SQL-Update in Supabase ausführen.</p>':''}
+  <details><summary>Wie wird die Empfehlung berechnet?</summary><p class="coach-foot">Verglichen werden die durchschnittlichen Gewichte der ersten und letzten 7 Tage im Betrachtungszeitraum. Für eine erste Einschätzung sind mindestens 21 Tage, 10 Gewichtsmessungen (mindestens 3 in jeder Randwoche) und 17 Kalorientage nötig. Eine Senkung wird frühestens nach 28 Tagen mit 14 Gewichten und 23 Kalorientagen erwogen. Kleine Anpassungen: +150 oder −100 kcal, keine Reduktion unter 1.900 kcal durch den Coach. Nach einer Änderung gilt eine 28-Tage-Pause.</p><p class="coach-foot">Wichtig: Ein Kalorieneintrag beweist nicht, dass alle Mahlzeiten dokumentiert wurden. Der Coach erkennt außerdem weder Müdigkeit noch Leistungsabfall zuverlässig. Bitte nur Änderungen übernehmen, wenn deine Angaben vollständig und Training sowie Regeneration im Blick sind. Keine medizinische Diagnose.</p></details>
+ </section>`;
+}
+async function coachAccept(){
+ if(busy||!uid||!coachSchemaReady)return;
+ const c=coachEvaluate();if(!['increase','decrease'].includes(c.action)||!Number.isFinite(c.proposed))return;
+ const old=Number(state.goals.cal);
+ const question=`TOPFORM schlägt ${fmt(c.proposed)} statt ${fmt(old)} kcal pro Tag vor.\n\nSind deine Mahlzeiten in den letzten Wochen weitgehend vollständig erfasst und hast du deine Regeneration, Trainingsleistung und dein Wohlbefinden berücksichtigt?\n\nNur mit OK wird das Kalorienziel geändert.`;
+ if(!confirm(question))return;
+ await work(async()=>{let g={...state.goals,cal:c.proposed};check(await db.from('profiles').upsert({...profile(g),calorie_goal_changed_on:dateKey()}))});
+}
+const previousAnalysisForCoach=analysis;
+analysis=function(){return previousAnalysisForCoach().replace('<div class="charts" style="margin-top:14px">',calorieCoachCard()+'<div class="charts" style="margin-top:14px">')};
+const previousSettingsForCoach=settings;
+settings=function(){return previousSettingsForCoach().replace('TOPFORM v2.1','TOPFORM v2.2')};
+// Auch manuelle Zieländerungen lösen die Pause für weitere Empfehlungen aus.
+saveGoals=async function(e){
+ e.preventDefault();const g={};for(const k of ['start','target','cal','steps','sport'])g[k]=Number($('g_'+k).value);
+ g.accent=$('accent').value;
+ if(!Number.isFinite(g.cal)||g.cal<=0){alert('Bitte ein gültiges Kalorienziel eingeben.');return}
+ const changed=Math.abs(Number(state.goals.cal)-g.cal)>0.001;
+ await work(async()=>{const p=profile(g);if(changed&&coachSchemaReady)p.calorie_goal_changed_on=dateKey();check(await db.from('profiles').upsert(p))});
+};
+/* ===== Ende Smart Calorie Coach ===== */
 
 boot();setInterval(()=>{if(uid&&!busy&&!document.hidden&&['Heute','Analyse'].includes(page)){busy=true;loadCloud().catch(e=>status('Abruf fehlgeschlagen: '+e.message)).finally(()=>busy=false)}},30000);
 </script></body></html>
