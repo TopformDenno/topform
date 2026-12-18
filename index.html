@@ -281,15 +281,39 @@ async function lookupBarcode(e){if(e&&typeof e.preventDefault==='function')e.pre
  viewFoodForm(parseOffProduct(data.product,barcode));
  }catch(err){nutritionTool='barcode';nutritionMessage='Produkt konnte nicht geladen werden: '+err.message+'. Bitte erneut versuchen oder manuell eingeben.';render()}
 }
-async function searchFoods(e){e.preventDefault();let term=$('foodSearch').value.trim();if(term.length<2){nutritionMessage='Bitte mindestens zwei Zeichen eingeben.';render();return}
+async function searchFoods(e){
+ e.preventDefault();let term=$('foodSearch').value.trim();if(term.length<2){nutritionMessage='Bitte mindestens zwei Zeichen eingeben.';render();return}
  if(Date.now()-lastOffSearch<6500){nutritionMessage='Bitte einige Sekunden vor der nächsten Suche warten.';render();return}
  lastOffSearch=Date.now();nutritionSearchTerm=term;nutritionSearchResults=[];nutritionMessage='Suche läuft …';render();
- try{let url=new URL('https://world.openfoodfacts.org/cgi/search.pl');url.searchParams.set('search_terms',term);url.searchParams.set('search_simple','1');url.searchParams.set('action','process');url.searchParams.set('json','1');url.searchParams.set('page_size','12');url.searchParams.set('fields','code,product_name,product_name_de,brands,nutriments,image_front_small_url');
- let ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),12000),res;
- try{res=await fetch(url.toString(),{signal:ctrl.signal})}finally{clearTimeout(timeout)}
- if(!res.ok)throw Error(`HTTP ${res.status}`);
- let data=await res.json();nutritionSearchResults=(Array.isArray(data.products)?data.products:[]).map(p=>parseOffProduct(p,p.code)).filter(p=>p.name!=='Unbenanntes Produkt');nutritionMessage=nutritionSearchResults.length?'':'Keine passenden Produkte gefunden. Du kannst sie manuell eintragen.';
- }catch(err){nutritionMessage='Suche nicht verfügbar: '+err.message+'. Nutze die manuelle Eingabe.'}
+ const requestSearch=async(url)=>{
+  let ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),10000);
+  try{let res=await fetch(url,{signal:ctrl.signal});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}finally{clearTimeout(timeout)}
+ };
+ try{
+  // Neuer Open-Food-Facts-Volltextdienst; v2 /api/v2/search ist KEINE Volltextsuche.
+  let url=new URL('https://search.openfoodfacts.org/search');url.searchParams.set('q',term);url.searchParams.set('langs','de');url.searchParams.set('page','1');url.searchParams.set('page_size','12');url.searchParams.set('fields','code,product_name,brands,nutriments');
+  let data;
+  try{data=await requestSearch(url.toString());if(!Array.isArray(data.hits))throw Error('Unbekanntes Antwortformat')}
+  catch(primaryError){
+   if(String(primaryError.message).includes('HTTP 429'))throw primaryError;
+   // Falls die neue Suche kurzfristig ausfällt, den bisherigen Endpunkt einmal versuchen.
+   let old=new URL('https://world.openfoodfacts.org/cgi/search.pl');old.searchParams.set('search_terms',term);old.searchParams.set('search_simple','1');old.searchParams.set('action','process');old.searchParams.set('json','1');old.searchParams.set('page_size','12');old.searchParams.set('fields','code,product_name,product_name_de,brands,nutriments,image_front_small_url');
+   data=await requestSearch(old.toString());if(!Array.isArray(data.products))throw Error('Unbekanntes Antwortformat');
+  }
+  let hits=Array.isArray(data.hits)?data.hits:data.products;
+  nutritionSearchResults=hits.map(hit=>{
+   let p=hit?._source||hit?.document||hit?.fields||hit?.product||hit;
+   if(!p||typeof p!=='object')return null;
+   let n=p.product_name;
+   if(n&&typeof n==='object')n=n.de||n.en||Object.values(n).find(v=>typeof v==='string')||'';
+   return parseOffProduct({...p,product_name:typeof n==='string'?n:p.product_name},p.code||hit?.code||hit?._id);
+  }).filter(p=>p&&p.name!=='Unbenanntes Produkt');
+  nutritionMessage=nutritionSearchResults.length?'':'Keine passenden Produkte gefunden. Du kannst sie manuell eintragen.';
+ }catch(err){
+  // Auch ohne den externen Dienst dürfen gespeicherte eigene Lebensmittel nutzbar bleiben.
+  let used=new Set();nutritionSearchResults=(foodItems||[]).filter(f=>f.name&&f.name.toLocaleLowerCase('de').includes(term.toLocaleLowerCase('de'))).filter(f=>{let k=(f.barcode||f.name).toLocaleLowerCase('de');if(used.has(k))return false;used.add(k);return true}).slice(0,12).map(f=>({name:f.name,brand:f.brand||'',barcode:f.barcode||'',grams:100,meal:'Frühstück',kcal:Number(f.kcal_per_100),protein:f.protein_per_100==null?null:Number(f.protein_per_100),carbs:f.carbs_per_100==null?null:Number(f.carbs_per_100),fat:f.fat_per_100==null?null:Number(f.fat_per_100),source:f.source||'manual'}));
+  nutritionMessage=String(err.message).includes('HTTP 429')?'Suchlimit erreicht. Bitte in einigen Minuten erneut versuchen oder eigene Lebensmittel verwenden.':nutritionSearchResults.length?'Externe Suche derzeit nicht erreichbar. Hier sind deine bereits erfassten passenden Lebensmittel.':'Open Food Facts ist gerade nicht erreichbar. Bitte später erneut versuchen oder „Eigener Eintrag“ nutzen.';
+ }
  render();
 }
 function pickSearchResult(index){let p=nutritionSearchResults[index];if(p)viewFoodForm({...p})}
